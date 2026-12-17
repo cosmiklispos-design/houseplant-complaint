@@ -12,7 +12,13 @@ const line = readFileSync(join(here, "entry.txt"), "utf8")
   .replace(/^\uFEFF/, "")
   .trim();
 
-if (line.length < 1 || line.length > 160 || line.includes("\n")) {
+// Keep the complaint anchored to the brief: a week without water.
+if (
+  line.length < 1 ||
+  line.length > 160 ||
+  line.includes("\n") ||
+  !line.toLowerCase().includes("without water")
+) {
   throw new Error(
     `complaint must be one line of 1-160 characters; got ${line.length}`,
   );
